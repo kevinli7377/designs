@@ -1,0 +1,107 @@
+for (const carousel of document.querySelectorAll("[data-carousel]")) {
+  const slides = [...carousel.querySelectorAll(".slide")];
+  const thumbnails = [...carousel.querySelectorAll("[data-slide-to]")];
+  const count = carousel.querySelector(".slide-count");
+  let current = 0;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    const image = slides[current].querySelector("img");
+
+    if (image.dataset.src) {
+      image.src = image.dataset.src;
+      delete image.dataset.src;
+    }
+
+    slides.forEach((slide, position) => { slide.hidden = position !== current; });
+    thumbnails.forEach((button, position) => {
+      button.setAttribute("aria-pressed", String(position === current));
+    });
+    count.textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  for (const button of carousel.querySelectorAll("[data-slide-step]")) {
+    button.addEventListener("click", () => showSlide(current + Number(button.dataset.slideStep)));
+  }
+  thumbnails.forEach((button, position) => {
+    button.addEventListener("click", () => showSlide(position));
+  });
+}
+
+const navigationMenus = [...document.querySelectorAll(".site-header details")];
+for (const menu of navigationMenus) {
+  menu.addEventListener("toggle", () => {
+    if (!menu.open) return;
+    for (const other of navigationMenus) {
+      if (other !== menu) other.open = false;
+    }
+  });
+}
+document.addEventListener("click", (event) => {
+  for (const menu of navigationMenus) {
+    if (!menu.contains(event.target)) menu.open = false;
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  const menu = navigationMenus.find((item) => item.open && item.contains(document.activeElement));
+  if (menu) {
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  }
+});
+
+const galleryLinks = [...document.querySelectorAll("a.gallery-image")];
+if (galleryLinks.length && typeof HTMLDialogElement !== "undefined") {
+  const dialog = document.createElement("dialog");
+  dialog.className = "image-dialog";
+  dialog.setAttribute("aria-label", "Enlarged gallery image");
+  dialog.innerHTML = `
+    <form method="dialog"><button autofocus>Close</button></form>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <div>
+      <button type="button" data-direction="-1" aria-label="Previous gallery image">‹</button>
+      <output aria-live="polite"></output>
+      <button type="button" data-direction="1" aria-label="Next gallery image">›</button>
+    </div>`;
+  document.body.append(dialog);
+
+  const image = dialog.querySelector("img");
+  const caption = dialog.querySelector("figcaption");
+  const counter = dialog.querySelector("output");
+  const controls = dialog.querySelector("div");
+  let selected = 0;
+  let group = [];
+  let opener;
+
+  function moveGallery(index) {
+    selected = (index + group.length) % group.length;
+    const link = group[selected];
+    image.src = link.href;
+    image.alt = link.querySelector("img").alt;
+    caption.textContent = image.alt;
+    counter.textContent = `${selected + 1} / ${group.length}`;
+  }
+
+  for (const link of galleryLinks) {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      const container = link.closest(".gallery, .art-strip, [data-carousel]");
+      group = [...container.querySelectorAll("a.gallery-image")];
+      controls.hidden = group.length < 2;
+      moveGallery(group.indexOf(link));
+      dialog.showModal();
+    });
+  }
+
+  for (const button of controls.querySelectorAll("button")) {
+    button.addEventListener("click", () => moveGallery(selected + Number(button.dataset.direction)));
+  }
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") moveGallery(selected - 1);
+    if (event.key === "ArrowRight") moveGallery(selected + 1);
+  });
+  dialog.addEventListener("close", () => opener?.focus());
+}
