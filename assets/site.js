@@ -1,5 +1,6 @@
 for (const carousel of document.querySelectorAll("[data-carousel]")) {
   const slides = [...carousel.querySelectorAll(".slide")];
+  const stage = carousel.querySelector(".slide-stage");
   const thumbnails = [...carousel.querySelectorAll("[data-slide-to]")];
   const count = carousel.querySelector(".slide-count");
   let current = 0;
@@ -7,6 +8,9 @@ for (const carousel of document.querySelectorAll("[data-carousel]")) {
   function showSlide(index) {
     current = (index + slides.length) % slides.length;
     const image = slides[current].querySelector("img");
+    const ratio = slides[current].dataset.artworkRatio;
+
+    if (ratio) stage.style.setProperty("--artwork-ratio", ratio);
 
     if (image.dataset.src) {
       image.src = image.dataset.src;

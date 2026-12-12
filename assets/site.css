@@ -44,7 +44,7 @@ button { font: inherit; }
 .site-header a:hover, .site-header [aria-current], .site-header summary:hover { color: var(--blue); text-decoration: underline; }
 .site-header .header-contact { color: var(--blue); white-space: nowrap; }
 .name img, .footer-brand img { display: block; object-fit: contain; max-width: 100%; }
-.nav-group { display: flex; align-items: center; gap: 0.05rem; }
+.nav-group { position: relative; display: flex; align-items: center; gap: 0.25rem; }
 .nav-group > a, .site-header nav > a { text-transform: uppercase; }
 .site-header details { position: relative; }
 .site-header summary { cursor: pointer; list-style: none; white-space: nowrap; }
@@ -60,6 +60,8 @@ button { font: inherit; }
   rotate: 45deg;
 }
 .nav-group summary { display: grid; min-width: 1.45rem; min-height: 1.75rem; place-items: center; }
+.site-header .nav-group details { position: static; }
+.site-header summary:focus-visible { outline-offset: -2px; border-radius: 3px; }
 .site-header details ul {
   position: absolute;
   top: 100%;
@@ -92,11 +94,21 @@ button { font: inherit; }
 .design-section .action { margin: 0 0 clamp(1.75rem, 4.3vw, 3.7rem); }
 
 .carousel { position: relative; margin-inline: auto; }
-.architecture-carousel { max-width: 780px; }
+.architecture-carousel { max-width: 780px; container-type: inline-size; }
 .slide-stage { position: relative; background: #e6e6e6; }
+.architecture-carousel .slide-stage {
+  --artwork-height: min(64.1cqw, 500px);
+  width: min(100%, calc(var(--artwork-height) * var(--artwork-ratio)));
+  min-height: var(--artwork-height);
+  margin-inline: auto;
+  display: grid;
+  align-items: center;
+  background: transparent;
+}
 .slide { margin: 0; position: relative; }
 .slide .gallery-image { display: block; }
 .slide img { width: 100%; aspect-ratio: 1.56; object-fit: contain; display: block; }
+.architecture-carousel .slide img { height: auto; aspect-ratio: auto var(--artwork-ratio); }
 .design-carousel .slide img { aspect-ratio: 2.1; }
 .slide figcaption { position: absolute; inset: auto 0 0; padding: 0.35rem 0.85rem; text-align: left; font-size: 0.82rem; background: #ffffffe8; pointer-events: none; }
 .slide-arrow {
@@ -182,8 +194,9 @@ video { display: block; width: min(100%, 900px); margin: 2.5rem auto; background
 
 @media (max-width: 720px) {
   .site-header { min-height: 0; display: grid; grid-template-columns: 1fr auto; }
-  .site-header nav { grid-row: 2; grid-column: 1 / -1; gap: 0.4rem 0.65rem; }
-  .site-header .nav-more ul { left: auto; right: 0; }
+  .site-header nav { position: relative; grid-row: 2; grid-column: 1 / -1; gap: 0.4rem 0.65rem; }
+  .site-header nav .nav-group, .site-header nav .nav-more { position: static; }
+  .site-header nav details ul { left: 0; right: 0; width: auto; max-width: none; max-height: 60vh; overflow-y: auto; }
   .page-architecture .project-grid, .page-architecture .gallery, .page-art .gallery, .page-photography .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slide-arrow { width: 2rem; height: 2.3rem; }
 }
@@ -200,7 +213,6 @@ video { display: block; width: min(100%, 900px); margin: 2.5rem auto; background
   .art-strip .gallery-image { transition: none; }
 }
 
-.architecture-carousel .slide-stage { background: transparent; }
 .design-carousel .slide img { object-fit: cover; }
 .case-study .lightbox-hero { display: flex; min-height: clamp(310px, 36vw, 510px); flex-direction: column; justify-content: center; align-items: center; }
 .lightbox-hero h1 { margin-bottom: 1rem; }
