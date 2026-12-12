@@ -74,6 +74,14 @@ if (galleryLinks.length && typeof HTMLDialogElement !== "undefined") {
   const caption = dialog.querySelector("figcaption");
   const counter = dialog.querySelector("output");
   const controls = dialog.querySelector("div");
+  const fullSize = document.querySelector(".architecture-study") && document.createElement("a");
+  if (fullSize) {
+    fullSize.className = "image-full-size";
+    fullSize.target = "_blank";
+    fullSize.rel = "noopener";
+    fullSize.textContent = "Open full-size image";
+    dialog.append(fullSize);
+  }
   let selected = 0;
   let group = [];
   let opener;
@@ -85,6 +93,7 @@ if (galleryLinks.length && typeof HTMLDialogElement !== "undefined") {
     image.alt = link.querySelector("img").alt;
     caption.textContent = image.alt;
     counter.textContent = `${selected + 1} / ${group.length}`;
+    if (fullSize) fullSize.href = link.href;
   }
 
   for (const link of galleryLinks) {
