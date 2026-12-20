@@ -174,17 +174,30 @@
   .study-hero-editorial { min-height: 0; }
 }
 
-.page-architecture .project-card-text {
-  min-height: 7rem;
-  align-items: center;
-  background: #f2f3f4;
-  color: #234e64;
-  border-top: 1px solid #d6dce0;
+.architecture-banner {
+  aspect-ratio: 980 / 560;
+  min-height: 15rem;
+  background: #828282;
 }
 
-.page-architecture .project-card-text span { background: transparent; padding: 1rem; }
-.page-architecture .project-card-text:is(:hover, :focus-visible) { background: #e8eef2; }
-.page-architecture .project-card-text:is(:hover, :focus-visible) span { text-decoration: underline; }
+.architecture-banner::after { background: rgb(0 0 0 / 20%); }
+
+.page-architecture .architecture-index-gallery {
+  gap: clamp(1.25rem, 4.5vw, 3.5rem) clamp(0.65rem, 1.3vw, 1rem);
+  margin-block: clamp(1.75rem, 4.4vw, 3rem) clamp(2rem, 5vw, 4rem);
+}
+
+.architecture-tile {
+  min-width: 0;
+  background: white;
+}
+
+.architecture-tile img { width: 100%; height: auto; }
+.architecture-tile:is(:hover, :focus-visible) img { opacity: 0.9; }
+
+@media (max-width: 440px) {
+  .page-architecture .architecture-index-gallery { grid-template-columns: minmax(0, 1fr); }
+}
 
 .study-compact-drawing { max-width: 760px; }
 
