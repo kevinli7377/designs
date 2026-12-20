@@ -1,0 +1,131 @@
+.filtern-project {
+  --study-ink: #f5f5f5;
+  --study-muted: #e5e5e5;
+  --study-accent: #fff;
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0);
+  background: #181818;
+  font-family: var(--avenir, "Avenir Next", Avenir, Raleway, sans-serif);
+}
+
+.filtern-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.filtern-project::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgb(24 24 24 / 40%);
+  pointer-events: none;
+}
+
+.filtern-wrap {
+  width: min(var(--filtern-width, 980px), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.filtern-hero .filtern-wrap {
+  display: grid;
+  min-height: 429px;
+  grid-template-rows: 1fr auto;
+  justify-items: start;
+  padding-block: 104px 1.25rem;
+}
+
+.filtern-hero h1,
+.filtern-section h2 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 5px rgb(0 0 0 / 40%);
+}
+
+.filtern-hero h1 { font-size: clamp(2rem, 5vw, 2.5rem); }
+
+.filtern-hero sup {
+  position: relative;
+  top: -1.35em;
+  margin-inline-start: -0.22em;
+  font-size: 0.5em;
+  vertical-align: baseline;
+}
+
+.filtern-motion {
+  justify-self: end;
+  border: 1px solid rgb(255 255 255 / 65%);
+  padding: 0.35rem 0.7rem;
+  background: #181818;
+  color: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.filtern-motion:is(:hover, :focus-visible) { border-color: #fff; }
+.filtern-motion:focus-visible { outline-color: #fff; }
+
+.filtern-intro { padding-block: clamp(4rem, 23.5vw, 17rem) 3rem; }
+
+.filtern-intro .study-prose {
+  max-width: 580px;
+  margin-inline: auto;
+  color: var(--study-muted);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  text-shadow: 0 1px 3px #181818;
+}
+
+.filtern-intro .study-prose p + p { margin-block-start: 1.75em; }
+
+.filtern-section { padding-block: clamp(2.5rem, 9vw, 6.75rem) clamp(2.5rem, 10vw, 7.5rem); }
+.filtern-perspective { --filtern-width: 725px; }
+.filtern-compact { --filtern-width: 600px; }
+.filtern-plans { --filtern-width: 899px; }
+
+.filtern-section h2 {
+  margin-block-end: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.filtern-plans .study-gallery { gap: 0.75rem; }
+.filtern-plans .study-figure { position: relative; }
+
+.filtern-plans figcaption {
+  position: absolute;
+  inset: auto 5% 6%;
+  margin: 0;
+  color: #181818;
+  font: 0.65rem var(--futura, Futura, "Avenir Next", Raleway, sans-serif);
+  letter-spacing: 0.2em;
+  text-align: right;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.filtern-image-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.filtern-project + .site-footer { margin-top: 0; }
+
+@media (max-width: 680px) {
+  .filtern-hero .filtern-wrap {
+    min-height: 300px;
+    padding-block-start: 4.5rem;
+  }
+
+  .filtern-intro { padding-block: 3rem 2rem; }
+  .filtern-intro .study-prose { font-size: 1rem; }
+  .filtern-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
