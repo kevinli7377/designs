@@ -7,7 +7,7 @@
 
 .artwork-gallery.gallery {
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(0.85rem, 2.5vw, 1.75rem);
   margin-block: 0;
 }
 
@@ -27,13 +27,6 @@
   position: relative;
   display: block;
   width: 100%;
-}
-
-.artwork-title {
-  margin-top: 0.5rem;
-  color: #41494e;
-  font-size: 0.875rem;
-  line-height: 1.35;
 }
 
 .artwork-preview {
@@ -104,10 +97,16 @@
 }
 
 .artwork-dialog button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   color: #252b30;
   background: transparent;
-  border-color: #aeb7bd;
-  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  font: 1.75rem/1 system-ui, sans-serif;
 }
 
 .artwork-dialog button:hover { background: #e9edef; }
@@ -117,8 +116,6 @@
   .artwork-row { flex-direction: column; gap: 1.5rem; }
   .artwork-card { flex: none; width: 100%; }
   .artwork-card img { max-height: 70svh; object-fit: contain; background: #f6f6f6; }
-  .artwork-title { margin-top: 0.35rem; }
-
   .artwork-dialog figure {
     display: block;
     overflow-y: auto;
