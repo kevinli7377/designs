@@ -1,14 +1,8 @@
-.artwork-heading {
-  padding-block: clamp(2.75rem, 7vw, 5.5rem) clamp(1.75rem, 4vw, 3rem);
-  text-align: center;
-}
-
-.artwork-heading h1 { color: var(--blue); }
-
 .artwork-gallery.gallery {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(0.85rem, 2.5vw, 1.75rem);
   margin-block: 0;
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .artwork-row {
