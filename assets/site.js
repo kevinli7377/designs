@@ -57,9 +57,15 @@ document.addEventListener("keydown", (event) => {
 
 const galleryLinks = [...document.querySelectorAll("a.gallery-image")];
 if (galleryLinks.length && typeof HTMLDialogElement !== "undefined") {
+  const isArtworkGallery = document.querySelector(".artwork-gallery") !== null;
   const dialog = document.createElement("dialog");
   dialog.className = "image-dialog";
-  dialog.setAttribute("aria-label", "Enlarged gallery image");
+  if (isArtworkGallery) {
+    dialog.classList.add("artwork-dialog");
+    dialog.setAttribute("aria-labelledby", "artwork-dialog-title");
+  } else {
+    dialog.setAttribute("aria-label", "Enlarged gallery image");
+  }
   dialog.innerHTML = `
     <form method="dialog"><button autofocus>Close</button></form>
     <figure><img alt=""><figcaption></figcaption></figure>
@@ -72,6 +78,7 @@ if (galleryLinks.length && typeof HTMLDialogElement !== "undefined") {
 
   const image = dialog.querySelector("img");
   const caption = dialog.querySelector("figcaption");
+  if (isArtworkGallery) caption.tabIndex = 0;
   const counter = dialog.querySelector("output");
   const controls = dialog.querySelector("div");
   const fullSize = document.querySelector(".architecture-study") && document.createElement("a");
@@ -91,7 +98,17 @@ if (galleryLinks.length && typeof HTMLDialogElement !== "undefined") {
     const link = group[selected];
     image.src = link.href;
     image.alt = link.querySelector("img").alt;
-    caption.textContent = image.alt;
+    if (isArtworkGallery) {
+      const artwork = link.closest(".artwork-card");
+      const title = document.createElement("h2");
+      title.id = "artwork-dialog-title";
+      title.textContent = artwork.querySelector(".artwork-title").textContent;
+      caption.replaceChildren(title, artwork.querySelector(".artwork-description").content.cloneNode(true));
+      caption.scrollTop = 0;
+      caption.parentElement.scrollTop = 0;
+    } else {
+      caption.textContent = image.alt;
+    }
     counter.textContent = `${selected + 1} / ${group.length}`;
     if (fullSize) fullSize.href = link.href;
   }
