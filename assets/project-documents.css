@@ -1,0 +1,54 @@
+.document-project-intro {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 5.5rem);
+  color: #202020;
+}
+
+.document-project-intro > .study-wrap {
+  width: min(47.5rem, calc(100% - 3rem));
+}
+
+.document-project-intro h1 {
+  max-width: 330px;
+  font-family: var(--sans);
+  font-size: clamp(2.35rem, 5vw, 3.5rem);
+  line-height: 1.17;
+  text-wrap: wrap;
+}
+
+.page-beyond-the-stacks .document-project-intro h1 { max-width: 237px; }
+.page-projects-6 .document-project-intro h1 { text-transform: uppercase; }
+
+.document-project-intro .study-credit,
+.document-project-intro .study-prose {
+  max-width: 237px;
+  font-family: var(--avenir, "Avenir Next", Avenir, var(--sans));
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.document-project-intro .study-credit {
+  margin-block: clamp(1.2rem, 4vw, 2.65rem) 0;
+  font-weight: 600;
+}
+
+.document-project-intro .study-prose {
+  margin-top: clamp(1.5rem, 5vw, 3.5rem);
+  font-weight: 300;
+}
+
+.document-project-intro .study-document-note { max-width: 237px; }
+
+@media (min-width: 681px) {
+  .page-beyond-the-stacks .document-project-intro .study-prose,
+  .page-projects-6 .document-project-intro .study-prose { text-align: justify; }
+}
+
+@media (max-width: 680px) {
+  .document-project-intro > .study-wrap { width: calc(100% - 2rem); }
+
+  .page-beyond-the-stacks .document-project-intro h1,
+  .document-project-intro h1,
+  .document-project-intro .study-credit,
+  .document-project-intro .study-prose,
+  .document-project-intro .study-document-note { max-width: 36rem; }
+}

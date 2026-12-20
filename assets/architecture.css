@@ -187,3 +187,116 @@
 .page-architecture .project-card-text:is(:hover, :focus-visible) span { text-decoration: underline; }
 
 .study-compact-drawing { max-width: 760px; }
+
+.lightbox-study {
+  font-family: var(--avenir, Avenir, Arial, sans-serif);
+}
+
+.lightbox-study .lightbox-hero {
+  display: grid;
+  place-items: center;
+  min-height: clamp(19rem, 44vw, 31.875rem);
+  padding-block: 2.25rem;
+  background-color: #216daf;
+}
+
+.lightbox-hero .study-hero-copy { max-width: 600px; }
+.lightbox-hero h1 { max-width: none; }
+.lightbox-hero h1 img { display: block; width: 100%; height: auto; }
+.lightbox-hero .study-meta {
+  margin-top: 1.65rem;
+  color: white;
+  font: 1.125rem/1.4 var(--din, Arial, sans-serif);
+}
+.lightbox-hero .study-meta span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #dbdbdb;
+  font-size: 0.8125rem;
+}
+
+.lightbox-study .study-section + .study-section { border-top: 0; }
+.lightbox-intro, .lightbox-feature .study-wrap {
+  max-width: 840px;
+}
+.lightbox-intro .study-split { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
+.lightbox-feature .study-split { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); }
+.lightbox-study .study-prose { font-size: 1rem; line-height: 1.7; }
+.lightbox-intro .study-figure { max-width: 428px; margin-inline: auto; }
+.lightbox-site-plan .study-wrap { max-width: 696px; }
+.lightbox-section .study-wrap { max-width: 980px; }
+.lightbox-plate { position: relative; container-type: inline-size; }
+.lightbox-perspective {
+  /* Wix displays y=1532–9361 of the original 11201px-wide section. */
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 11201 / 7829;
+}
+.lightbox-perspective img { position: absolute; top: -19.568%; }
+.lightbox-plate .lightbox-annotations { margin-top: 0.85rem; }
+.lightbox-annotations h2 { margin: 0; font-family: var(--futura, Futura, Arial, sans-serif); }
+.lightbox-annotations h2 span { font-size: 0.7em; }
+.lightbox-floor-labels { margin: 0.6rem 0 0; }
+.lightbox-floor-labels > div {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--study-line);
+}
+.lightbox-floor-labels dt { font-weight: 600; }
+.lightbox-floor-labels dd { margin: 0; }
+.lightbox-floor-labels small { display: block; font-size: 0.875em; }
+
+@container (min-width: 700px) {
+  .lightbox-plate .lightbox-annotations {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    pointer-events: none;
+    color: #2f2e2e;
+    font-family: var(--futura, Futura, Arial, sans-serif);
+    font-size: clamp(7.5px, 0.817cqw, 9px);
+    line-height: 1.38;
+    text-transform: uppercase;
+  }
+  .lightbox-annotations h2 {
+    position: absolute;
+    top: 86.2%;
+    left: 5.31%;
+    color: white;
+    font-size: 1.43cqw;
+    font-weight: 500;
+  }
+  .lightbox-annotations h2 span { display: block; margin-top: 0.3em; font-size: 0.58em; }
+  .lightbox-floor-labels { margin: 0; }
+  .lightbox-floor-labels > div {
+    position: absolute;
+    top: var(--level);
+    left: 83.37%;
+    width: 15.8%;
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .lightbox-floor-labels > div:last-child { color: white; }
+  .lightbox-floor-labels dt, .lightbox-floor-labels dd { display: inline; }
+  .lightbox-floor-labels dt::after { content: " | "; font-weight: normal; }
+  .lightbox-floor-labels dd span { display: block; }
+  .lightbox-floor-labels small { margin-top: 0.65em; }
+}
+
+.lightbox-gallery h2, .lightbox-gallery .slide-count { text-align: center; }
+.lightbox-carousel { max-width: 836px; }
+.lightbox-carousel .slide-stage { background: white; }
+.lightbox-carousel .slide img {
+  height: clamp(13rem, 52vw, 31.6875rem);
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.lightbox-plans .slide img { height: clamp(12rem, 36vw, 21.625rem); }
+.lightbox-carousel .slide figcaption { position: static; text-align: center; background: transparent; }
+
+@media (max-width: 680px) {
+  .lightbox-intro .study-split,
+  .lightbox-feature .study-split { grid-template-columns: minmax(0, 1fr); }
+}
