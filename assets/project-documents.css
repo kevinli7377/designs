@@ -3,8 +3,12 @@
   color: #202020;
 }
 
-.document-project-intro > .study-wrap {
-  width: min(47.5rem, calc(100% - 3rem));
+.document-project-intro > .document-project-layout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4.5vw, 4rem);
+  width: min(71.25rem, calc(100% - 3rem));
 }
 
 .document-project-intro h1 {
@@ -32,11 +36,19 @@
 }
 
 .document-project-intro .study-prose {
-  margin-top: clamp(1.5rem, 5vw, 3.5rem);
+  margin-top: 1.5rem;
   font-weight: 300;
 }
 
-.document-project-intro .study-document-note { max-width: 237px; }
+.document-project-intro .document-project-link { margin-top: 1.5rem; }
+
+.document-project-preview {
+  display: block;
+  width: 100%;
+  height: clamp(32rem, 78vh, 55rem);
+  border: 1px solid var(--study-line);
+  background: var(--study-surface);
+}
 
 @media (min-width: 681px) {
   .page-beyond-the-stacks .document-project-intro .study-prose,
@@ -44,11 +56,15 @@
 }
 
 @media (max-width: 680px) {
-  .document-project-intro > .study-wrap { width: calc(100% - 2rem); }
+  .document-project-intro > .document-project-layout {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 2rem);
+  }
+
+  .document-project-preview { display: none; }
 
   .page-beyond-the-stacks .document-project-intro h1,
   .document-project-intro h1,
   .document-project-intro .study-credit,
-  .document-project-intro .study-prose,
-  .document-project-intro .study-document-note { max-width: 36rem; }
+  .document-project-intro .study-prose { max-width: 36rem; }
 }
