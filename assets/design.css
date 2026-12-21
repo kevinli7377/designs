@@ -179,9 +179,6 @@
 .design-credit p + p { margin-top: 0; }
 
 .design-problem-split { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); }
-.design-problem-split .design-copy { align-self: start; }
-.design-problem-split .design-gallery { padding-top: clamp(1rem, 3vw, 2rem); }
-.design-problem-split img { aspect-ratio: 595 / 274; object-fit: cover; }
 
 .lifa-quote {
   display: grid;
@@ -201,8 +198,7 @@
 }
 
 .lifa-quote footer { margin-top: 1.8rem; font: 400 1.25rem / 1.5 var(--avenir, Avenir, sans-serif); }
-.lifa-testing.gallery { display: block; margin: 0; aspect-ratio: 1259 / 760; }
-.lifa-testing .gallery-image { display: block; width: 100%; height: 100%; }
+.lifa-testing.gallery { margin: clamp(1.25rem, 4vw, 3rem) auto; }
 
 .design-video-wrap { max-width: 940px; }
 .design-video-wrap h2 { font-size: 1.375rem; text-transform: none; }
@@ -301,7 +297,6 @@
   .design-index-hero { min-height: 12rem; }
   .design-project-grid { grid-template-columns: minmax(0, 1fr); }
   .design-split { grid-template-columns: minmax(0, 1fr); }
-  .design-problem-split .design-gallery { padding-top: 0; }
   .design-gallery-mosaic.gallery { grid-template-columns: minmax(0, 1fr); }
   .design-gallery-mosaic a:nth-child(n) { grid-column: auto; }
   .design-gallery-pairs.gallery { grid-template-columns: 1fr; }

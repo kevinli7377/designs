@@ -263,7 +263,7 @@ video { display: block; width: min(100%, 900px); margin: 2.5rem auto; background
 .page-home .site-header nav { gap: 0.35rem 0.85rem; }
 .page-home .site-header nav > a:first-child { text-transform: none; }
 
-.home-header-links, .home-footer-social { display: flex; align-items: center; gap: 0.65rem; }
+.home-header-links { display: flex; align-items: center; gap: 0.65rem; }
 .page-home .home-email { color: #246f90; }
 .home-header-links .home-email { margin-inline: 0.35rem 0.65rem; white-space: nowrap; }
 .home-social { display: inline-grid; min-width: 24px; min-height: 24px; place-items: center; }
@@ -326,7 +326,7 @@ video { display: block; width: min(100%, 900px); margin: 2.5rem auto; background
 .page-home .art-strip .gallery-image:first-child { flex: 1; }
 .page-home .art-section .action { margin-top: clamp(1.8rem, 8vw, 5.375rem); }
 
-.page-home .site-footer { display: grid; justify-items: center; gap: 0.65rem; min-height: 225px; padding-block: 2.25rem; border-top: 0; }
+.page-home .site-footer { display: grid; justify-items: center; gap: 0.65rem; padding-block: 2.25rem; border-top: 0; }
 .page-home .site-footer small { margin-top: 0.6rem; }
 
 @media (max-width: 950px) {
