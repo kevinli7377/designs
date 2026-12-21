@@ -90,22 +90,6 @@
   font-size: 0.9rem;
 }
 
-.artwork-dialog button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  color: #252b30;
-  background: transparent;
-  border: 0;
-  border-radius: 50%;
-  font: 1.75rem/1 system-ui, sans-serif;
-}
-
-.artwork-dialog button:hover { background: #e9edef; }
-.artwork-dialog button:focus-visible { outline-color: var(--blue); }
-
 @media (max-width: 680px) {
   .artwork-row { flex-direction: column; gap: 1.5rem; }
   .artwork-card { flex: none; width: 100%; }

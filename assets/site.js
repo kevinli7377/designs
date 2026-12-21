@@ -66,11 +66,9 @@ if (galleryLinks.length && typeof HTMLDialogElement !== "undefined") {
   } else {
     dialog.setAttribute("aria-label", "Enlarged gallery image");
   }
-  const closeButton = isArtworkGallery
-    ? '<button autofocus aria-label="Close artwork">×</button>'
-    : '<button autofocus>Close</button>';
+  const closeLabel = isArtworkGallery ? "Close artwork" : "Close";
   dialog.innerHTML = `
-    <form method="dialog">${closeButton}</form>
+    <form method="dialog"><button autofocus aria-label="${closeLabel}">×</button></form>
     <figure><img alt=""><figcaption></figcaption></figure>
     <div>
       <button type="button" data-direction="-1" aria-label="Previous gallery image">‹</button>
