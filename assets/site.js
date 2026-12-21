@@ -40,6 +40,25 @@ for (const menu of navigationMenus) {
       if (other !== menu) other.open = false;
     }
   });
+
+  const group = menu.closest(".nav-group");
+  if (!group) continue;
+  let closeTimer;
+
+  group.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(closeTimer);
+    menu.open = true;
+  });
+  group.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    closeTimer = setTimeout(() => {
+      if (!menu.contains(document.activeElement)) menu.open = false;
+    }, 160);
+  });
+  group.addEventListener("focusout", (event) => {
+    if (!group.contains(event.relatedTarget) && !group.matches(":hover")) menu.open = false;
+  });
 }
 document.addEventListener("click", (event) => {
   for (const menu of navigationMenus) {
@@ -48,11 +67,11 @@ document.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
-  const menu = navigationMenus.find((item) => item.open && item.contains(document.activeElement));
-  if (menu) {
-    menu.open = false;
-    menu.querySelector("summary").focus();
-  }
+  const focusedMenu = navigationMenus.find((item) => item.open && item.contains(document.activeElement));
+  const menu = focusedMenu ?? navigationMenus.find((item) => item.open && item.closest(".nav-group:hover"));
+  if (!menu) return;
+  menu.open = false;
+  if (focusedMenu) menu.querySelector("summary").focus();
 });
 
 const galleryLinks = [...document.querySelectorAll("a.gallery-image")];

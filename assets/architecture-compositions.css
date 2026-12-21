@@ -51,34 +51,70 @@
   text-transform: uppercase;
 }
 
-.sensory-intro {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+.sensory-study {
+  display: grid;
   background: #34312c;
-  padding-block: clamp(2rem, 10vw, 7.5rem) clamp(2rem, 5vw, 3rem);
 }
 
-.sensory-intro::before {
-  position: absolute;
-  z-index: -1;
-  inset: -28px;
-  background: linear-gradient(#2c2925aa, #2c2925aa), url("faecd99de10d44de9d9a9bb07a4f2c0d.webp") center / cover;
-  filter: blur(19px);
+.sensory-study::before {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100svh;
+  grid-area: 1 / 1;
+  background: linear-gradient(#17151266, #17151226 55%, #17151266), url("faecd99de10d44de9d9a9bb07a4f2c0d.webp") center / cover;
   content: "";
 }
 
-.sensory-intro .study-wrap { max-width: 980px; }
+.sensory-content {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.sensory-intro { padding-block: clamp(2.25rem, 5.5vw, 7rem) clamp(2rem, 5vw, 4rem); }
+.sensory-intro .study-wrap {
+  width: min(1180px, calc(100% - 3rem));
+  container-type: inline-size;
+}
+
 .sensory-intro h1 {
   margin: 0;
-  font: 700 clamp(1.375rem, 2.6vw, 1.875rem)/1.2 var(--avenir, "Avenir Next", sans-serif);
+  font: 700 clamp(1.5rem, 2.6vw, 2.25rem)/1.2 var(--avenir, "Avenir Next", sans-serif);
   letter-spacing: 0.17em;
   text-transform: uppercase;
 }
 
-.sensory-credit { margin: 0.75rem 0 clamp(1.25rem, 4vw, 2.5rem); font: 0.8rem/1.4 var(--sans); }
+.sensory-credit { margin: 0.75rem 0 clamp(1.75rem, 3.2vw, 3rem); font: 0.9rem/1.4 var(--sans); }
 
-.sensory-intro .sensory-mosaic {
+.sensory-drawings {
+  grid-template-columns: minmax(0, 4fr) repeat(2, minmax(0, 3fr)) minmax(0, 4fr);
+  grid-template-rows: 20cqi 7cqi 14cqi auto;
+  grid-template-areas:
+    "sound scent   scent      touch"
+    "taste scent   scent      touch"
+    "taste balance body-sense touch"
+    ".     vision  vision     .";
+  align-items: stretch;
+  gap: 5px;
+}
+
+.sensory-sound { grid-area: sound; }
+.sensory-taste { grid-area: taste; }
+.sensory-scent { grid-area: scent; }
+.sensory-balance { grid-area: balance; }
+.sensory-body-sense { grid-area: body-sense; }
+.sensory-touch { grid-area: touch; }
+.sensory-vision { grid-area: vision; margin-top: clamp(1.25rem, 4vw, 3rem); }
+
+.sensory-drawings .gallery-image { height: 100%; }
+.sensory-drawings .study-figure img {
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.sensory-mosaic {
   grid-template-columns: minmax(0, 457fr) minmax(0, 349fr) minmax(0, 246fr);
   align-items: stretch;
   gap: 5px;
@@ -121,6 +157,11 @@
 .sensory-facts dd { display: inline; margin: 0; }
 .sensory-facts dd { margin-inline-start: 0.25em; }
 .sensory-description { background: #d0cfcc; color: #222; }
+
+.sensory-acetate .study-prose {
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #171512da;
+}
 
 .board-project .board-stack {
   max-width: 819px;
@@ -205,10 +246,21 @@
   .popup-intro .study-gallery { max-width: 470px; width: 100%; margin-inline: auto; }
   .popup-copy { padding: 0; }
   .popup-elevations p { padding-inline-start: 0; text-align: center; }
-  .sensory-intro .sensory-mosaic { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+  .sensory-intro .study-wrap { width: calc(100% - 2rem); }
+  .sensory-drawings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+  .sensory-drawings .study-figure { grid-area: auto; margin: 0; }
+  .sensory-mosaic { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
   .sensory-column { grid-template-rows: auto auto; }
   .sensory-facts, .sensory-description, .sensory-inspiration { font-size: 0.9rem; }
   .chaos-cover h1 { right: 6%; }
   .chaos-drawing .chaos-site,
   .chaos-drawing .chaos-section-a { gap: 0.45rem; }
+}
+
+@media (max-width: 480px) {
+  .sensory-drawings { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
 }
