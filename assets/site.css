@@ -128,13 +128,10 @@ button { font: inherit; }
 .site-header details a:hover,
 .site-header details a[aria-current="page"] { background: var(--gray); }
 
-.header-contacts { display: flex; justify-self: end; align-items: center; gap: 0.65rem; }
-.site-header .header-email { color: #246f90; white-space: nowrap; }
-.header-social { display: inline-grid; min-width: 24px; min-height: 24px; place-items: center; }
-.header-social img { display: block; }
+.site-header .header-email { justify-self: end; color: #246f90; white-space: nowrap; }
 
 @media (max-width: 950px) {
-  .header-contacts .header-email { display: none; }
+  .site-header .header-email { display: none; }
 }
 
 .home-section { padding-block: clamp(2.75rem, 7vw, 5.5rem); text-align: center; }
@@ -274,7 +271,6 @@ video { display: block; width: min(100%, 900px); margin: 2.5rem auto; background
   .site-header nav { position: relative; grid-row: 2; grid-column: 1 / -1; gap: 0.4rem 0.65rem; }
   .site-header nav .nav-group { position: static; }
   .site-header nav details ul { left: 0; right: 0; width: auto; max-width: none; max-height: 60vh; overflow-y: auto; }
-  .header-contacts { display: none; }
   .page-architecture .project-grid, .page-art .gallery, .project-index-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slide-arrow { width: 2rem; height: 2.3rem; }
 }
