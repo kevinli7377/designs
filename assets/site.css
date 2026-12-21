@@ -69,31 +69,37 @@ button { font: inherit; }
 .site-header nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1.05rem; }
 .site-header a, .site-header summary { color: var(--ink); text-decoration: none; font: 300 0.875rem/1.55 var(--avenir); }
 .site-header a:hover, .site-header summary:hover { color: var(--blue); text-decoration: underline; }
+.site-header .nav-group[open] > summary { color: var(--blue); }
 .site-header nav a[aria-current="page"],
-.site-header .nav-group:has(details a[aria-current="page"]) > a {
+.site-header .nav-group:has(a[aria-current="page"]) > summary > span {
   color: var(--blue);
   text-decoration: underline 2px;
   text-underline-offset: 0.4em;
 }
 .name img, .footer-brand img { display: block; object-fit: contain; max-width: 100%; }
-.nav-group { position: relative; display: flex; align-items: center; gap: 0.25rem; }
-.nav-group > a, .site-header nav > a { text-transform: uppercase; }
+.nav-group > summary, .site-header nav > a { text-transform: uppercase; }
 .site-header details { position: relative; }
-.site-header summary { cursor: pointer; list-style: none; white-space: nowrap; }
+.site-header summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 1.75rem;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
 .site-header summary::-webkit-details-marker { display: none; }
 .site-header summary::after {
   content: "";
-  display: inline-block;
+  flex: none;
   width: 0.37em;
   height: 0.37em;
-  margin: 0 0.35em 0.19em 0.4em;
+  margin: 0 0.15em 0.19em 0;
   border-right: 1px solid currentColor;
   border-bottom: 1px solid currentColor;
   rotate: 45deg;
 }
 .site-header details[open] > summary::after { rotate: 225deg; }
-.nav-group summary { display: grid; min-width: 1.45rem; min-height: 1.75rem; place-items: center; }
-.site-header .nav-group details { position: static; }
 .site-header summary:focus-visible { outline-offset: -2px; border-radius: 3px; }
 .site-header details ul {
   position: absolute;
@@ -109,6 +115,7 @@ button { font: inherit; }
   box-shadow: 0 6px 18px #0001;
 }
 .site-header details a { display: block; padding: 0.5rem 0.9rem; }
+.site-header .nav-group li:first-child { border-bottom: 1px solid var(--line); }
 .site-header details a:hover,
 .site-header details a[aria-current="page"] { background: var(--gray); }
 
@@ -244,7 +251,7 @@ video { display: block; width: min(100%, 900px); margin: 2.5rem auto; background
 @media (max-width: 720px) {
   .site-header { min-height: 0; display: grid; grid-template-columns: 1fr auto; }
   .site-header nav { position: relative; grid-row: 2; grid-column: 1 / -1; gap: 0.4rem 0.65rem; }
-  .site-header nav .nav-group, .site-header nav .nav-more { position: static; }
+  .site-header nav .nav-group { position: static; }
   .site-header nav details ul { left: 0; right: 0; width: auto; max-width: none; max-height: 60vh; overflow-y: auto; }
   .page-architecture .project-grid, .page-architecture .gallery, .page-art .gallery, .page-photography .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slide-arrow { width: 2rem; height: 2.3rem; }
@@ -252,7 +259,6 @@ video { display: block; width: min(100%, 900px); margin: 2.5rem auto; background
 
 @media (max-width: 410px) {
   .wrap { width: calc(100% - 1.5rem); }
-  .nav-group summary { min-width: 1rem; }
   .site-header nav a, .site-header summary { font-size: 0.79rem; }
   .slide figcaption { font-size: 0.72rem; }
   .page-architecture .project-grid, .case-study .gallery { grid-template-columns: 1fr; }
