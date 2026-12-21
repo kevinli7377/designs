@@ -68,7 +68,13 @@ button { font: inherit; }
 .site-header { position: relative; z-index: 2; min-height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.25rem; padding-block: 1rem; }
 .site-header nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1.05rem; }
 .site-header a, .site-header summary { color: var(--ink); text-decoration: none; font: 300 0.875rem/1.55 var(--avenir); }
-.site-header a:hover, .site-header [aria-current], .site-header summary:hover { color: var(--blue); text-decoration: underline; }
+.site-header a:hover, .site-header summary:hover { color: var(--blue); text-decoration: underline; }
+.site-header nav a[aria-current="page"],
+.site-header .nav-group:has(details a[aria-current="page"]) > a {
+  color: var(--blue);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.4em;
+}
 .name img, .footer-brand img { display: block; object-fit: contain; max-width: 100%; }
 .nav-group { position: relative; display: flex; align-items: center; gap: 0.25rem; }
 .nav-group > a, .site-header nav > a { text-transform: uppercase; }
@@ -85,6 +91,7 @@ button { font: inherit; }
   border-bottom: 1px solid currentColor;
   rotate: 45deg;
 }
+.site-header details[open] > summary::after { rotate: 225deg; }
 .nav-group summary { display: grid; min-width: 1.45rem; min-height: 1.75rem; place-items: center; }
 .site-header .nav-group details { position: static; }
 .site-header summary:focus-visible { outline-offset: -2px; border-radius: 3px; }
@@ -102,7 +109,8 @@ button { font: inherit; }
   box-shadow: 0 6px 18px #0001;
 }
 .site-header details a { display: block; padding: 0.5rem 0.9rem; }
-.site-header details a:hover { background: var(--gray); }
+.site-header details a:hover,
+.site-header details a[aria-current="page"] { background: var(--gray); }
 
 .home-section { padding-block: clamp(2.75rem, 7vw, 5.5rem); text-align: center; }
 .home-section h2, .category-hero h1 {
