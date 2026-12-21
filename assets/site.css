@@ -68,14 +68,12 @@ button { font: inherit; }
 .site-header { position: relative; z-index: 2; min-height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.25rem; padding-block: 1rem; }
 .site-header nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1.05rem; }
 .site-header a, .site-header summary { color: var(--ink); text-decoration: none; font: 300 0.875rem/1.55 var(--avenir); }
-.site-header a:hover, .site-header summary:hover { color: var(--blue); text-decoration: underline; }
-.site-header .nav-group[open] > summary { color: var(--blue); }
+.site-header a:hover:not(nav a) { text-decoration: underline; }
+.site-header a:hover,
+.site-header summary:hover,
+.site-header .nav-group[open] > summary,
 .site-header nav a[aria-current="page"],
-.site-header .nav-group:has(a[aria-current="page"]) > summary > span {
-  color: var(--blue);
-  text-decoration: underline 2px;
-  text-underline-offset: 0.4em;
-}
+.site-header .nav-group:has(a[aria-current="page"]) > summary { color: var(--blue); }
 .name img, .footer-brand img { display: block; object-fit: contain; max-width: 100%; }
 .nav-group > summary, .site-header nav > a { text-transform: uppercase; }
 .site-header details { position: relative; }
