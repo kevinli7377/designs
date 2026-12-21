@@ -178,7 +178,7 @@ button { font: inherit; }
 .art-strip img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .project-grid, .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.8rem, 1.8vw, 1.5rem); }
-.page-architecture .project-grid, .page-architecture .gallery, .page-art .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.page-architecture .project-grid, .page-art .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .page-design .project-grid { grid-template-columns: 1fr; }
 .project-card { display: grid; align-items: end; position: relative; text-decoration: none; color: white; isolation: isolate; background: var(--blue); }
 .project-card img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -190,6 +190,14 @@ button { font: inherit; }
 .gallery-image { cursor: zoom-in; }
 .gallery img { display: block; width: 100%; height: auto; }
 .gallery-image:only-child { grid-column: 1 / -1; width: min(980px, 100%); margin-inline: auto; }
+
+.project-index-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 4.5vw, 3.5rem) clamp(0.65rem, 1.3vw, 1rem);
+  margin-block: clamp(1.75rem, 4.4vw, 3rem) clamp(2rem, 5vw, 4rem);
+}
+.project-index-gallery > a { min-width: 0; background: white; }
+.project-index-gallery > a:is(:hover, :focus-visible) img { opacity: 0.9; }
 
 .photography-gallery {
   width: min(1120px, calc(100% - 2.5rem));
@@ -246,8 +254,12 @@ video { display: block; width: min(100%, 900px); margin: 2.5rem auto; background
   .site-header nav { position: relative; grid-row: 2; grid-column: 1 / -1; gap: 0.4rem 0.65rem; }
   .site-header nav .nav-group { position: static; }
   .site-header nav details ul { left: 0; right: 0; width: auto; max-width: none; max-height: 60vh; overflow-y: auto; }
-  .page-architecture .project-grid, .page-architecture .gallery, .page-art .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-architecture .project-grid, .page-art .gallery, .project-index-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slide-arrow { width: 2rem; height: 2.3rem; }
+}
+
+@media (max-width: 440px) {
+  .project-index-gallery { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 410px) {
