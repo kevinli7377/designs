@@ -174,14 +174,6 @@
   .study-hero-editorial { min-height: 0; }
 }
 
-.architecture-banner {
-  aspect-ratio: 980 / 560;
-  min-height: 15rem;
-  background: #828282;
-}
-
-.architecture-banner::after { background: rgb(0 0 0 / 20%); }
-
 .page-architecture .architecture-index-gallery {
   gap: clamp(1.25rem, 4.5vw, 3.5rem) clamp(0.65rem, 1.3vw, 1rem);
   margin-block: clamp(1.75rem, 4.4vw, 3rem) clamp(2rem, 5vw, 4rem);
