@@ -1,0 +1,77 @@
+.walk-wrap {
+  width: min(1160px, calc(100% - 3rem));
+  margin: clamp(1.75rem, 4.5vw, 4.5rem) auto clamp(3.5rem, 8vw, 8rem);
+  display: grid;
+  gap: clamp(4.5rem, 11vw, 10.5rem);
+}
+
+.work-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.8fr);
+  align-items: center;
+  gap: clamp(1rem, 3.2vw, 3rem);
+}
+
+.scene-caption { align-self: end; justify-self: end; font: 300 0.875rem/1.55 var(--avenir); }
+
+.caption-motion { white-space: nowrap; }
+
+.scene-caption h2 {
+  margin: 0;
+  font: inherit;
+}
+
+.scene-link {
+  display: flex;
+  align-items: flex-end;
+  min-height: 2.75rem;
+  line-height: 1;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.scene-link:hover { text-decoration: underline; }
+.scene-art { min-width: 0; }
+.scene-image { display: block; min-width: 0; }
+.scene-image img { display: block; width: 100%; height: auto; }
+.scene-image:is(:hover, :focus-visible) img { opacity: 0.92; }
+
+.walk-diamond,
+.walk-lifa {
+  --caption-direction: 1;
+  grid-template-columns: minmax(0, 1.8fr) minmax(max-content, 0.85fr);
+}
+
+.walk-diamond .scene-caption,
+.walk-lifa .scene-caption { grid-column: 2; grid-row: 1; justify-self: start; }
+.walk-diamond .scene-art,
+.walk-lifa .scene-art { grid-column: 1; grid-row: 1; }
+
+.walk-filtern { grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr); }
+
+.gallery-walk.page-home .site-footer { border-top: 1px solid var(--line); }
+
+@media (max-width: 720px) {
+  .walk-wrap { width: calc(100% - 2rem); gap: clamp(3.75rem, 15vw, 7rem); }
+  .work-scene { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+  .work-scene .scene-art { grid-area: 1 / 1; }
+  .work-scene .scene-caption { grid-area: 2 / 1; justify-self: start; padding-inline: 0.3rem; }
+  .scene-link { align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .walk-motion-enabled .walk-wrap {
+    margin-block-end: max(clamp(3.5rem, 8vw, 8rem), calc(30svh - 4.5rem));
+  }
+  .walk-motion-enabled .caption-motion {
+    opacity: 0;
+    transform: translateX(calc(clamp(14px, 2.4vw, 24px) * var(--caption-direction, -1)));
+    transition: opacity 220ms ease, transform 300ms ease-out;
+  }
+  .walk-motion-enabled .caption-motion.is-visible,
+  .walk-motion-enabled .scene-caption:focus-within .caption-motion {
+    opacity: 1;
+    transform: none;
+  }
+  .walk-motion-enabled .scene-caption:focus-within .caption-motion { transition: none; }
+}

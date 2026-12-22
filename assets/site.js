@@ -32,7 +32,31 @@ for (const carousel of document.querySelectorAll("[data-carousel]")) {
   });
 }
 
+const portfolioNav = document.querySelector(".site-header nav");
 const navigationMenus = [...document.querySelectorAll(".site-header details.nav-group")];
+const compactNavigation = matchMedia("(max-width: 720px)");
+const navToggle = portfolioNav && document.createElement("button");
+
+function setNavigationOpen(open) {
+  navToggle.setAttribute("aria-expanded", String(open));
+  if (!open) {
+    for (const menu of navigationMenus) menu.open = false;
+  }
+}
+
+if (navToggle) {
+  portfolioNav.id = "portfolio-navigation";
+  navToggle.type = "button";
+  navToggle.className = "nav-toggle";
+  navToggle.textContent = "Menu";
+  navToggle.setAttribute("aria-controls", portfolioNav.id);
+  navToggle.setAttribute("aria-expanded", "false");
+  portfolioNav.before(navToggle);
+
+  navToggle.addEventListener("click", () => setNavigationOpen(navToggle.getAttribute("aria-expanded") !== "true"));
+  compactNavigation.addEventListener("change", () => setNavigationOpen(false));
+}
+
 for (const menu of navigationMenus) {
   menu.addEventListener("toggle", () => {
     if (!menu.open) return;
@@ -44,21 +68,25 @@ for (const menu of navigationMenus) {
   let closeTimer;
 
   menu.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse" || compactNavigation.matches) return;
     clearTimeout(closeTimer);
     menu.open = true;
   });
   menu.addEventListener("pointerleave", (event) => {
-    if (event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse" || compactNavigation.matches) return;
     closeTimer = setTimeout(() => {
       if (!menu.contains(document.activeElement)) menu.open = false;
     }, 160);
   });
   menu.addEventListener("focusout", (event) => {
+    if (compactNavigation.matches) return;
     if (!menu.contains(event.relatedTarget) && !menu.matches(":hover")) menu.open = false;
   });
 }
 document.addEventListener("click", (event) => {
+  if (navToggle?.getAttribute("aria-expanded") === "true" && !navToggle.parentElement.contains(event.target)) {
+    setNavigationOpen(false);
+  }
   for (const menu of navigationMenus) {
     if (!menu.contains(event.target)) menu.open = false;
   }
@@ -67,9 +95,13 @@ document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   const focusedMenu = navigationMenus.find((item) => item.open && item.contains(document.activeElement));
   const menu = focusedMenu ?? navigationMenus.find((item) => item.open && item.matches(":hover"));
-  if (!menu) return;
-  menu.open = false;
-  if (focusedMenu) menu.querySelector("summary").focus();
+  if (menu) {
+    menu.open = false;
+    if (focusedMenu) menu.querySelector("summary").focus();
+  } else if (navToggle?.getAttribute("aria-expanded") === "true") {
+    setNavigationOpen(false);
+    navToggle.focus();
+  }
 });
 
 const galleryLinks = [...document.querySelectorAll("a.gallery-image")];
